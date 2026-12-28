@@ -1,0 +1,29 @@
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: aurelia
+      POSTGRES_USER: aurelia
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?Butangi og DB_PASSWORD ang .env}
+    volumes:
+      - dbdata:/var/lib/postgresql/data
+      - ./netlify/database/migrations:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "aurelia", "-d", "aurelia"]
+      interval: 5s
+      retries: 20
+    restart: unless-stopped
+  web:
+    image: aurelia-hotel
+    build: .
+    container_name: aurelia-web
+    environment:
+      DATABASE_URL: postgresql://aurelia:${DB_PASSWORD}@db:5432/aurelia
+    ports:
+      - "8080:3000"
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+volumes:
+  dbdata:

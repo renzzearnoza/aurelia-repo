@@ -1,0 +1,20 @@
+{
+  "name": "aurelia-hotel-netlify-db",
+  "version": "1.0.0",
+  "private": true,
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "check": "node --check public/app.js && node --check server/api-core.cjs && node --check server/db.cjs && node --check netlify/functions/api.mjs && node --check server/function-entry.mjs && node --check scripts/bundle-api.cjs && node --check public/store.js",
+    "bundle": "node scripts/bundle-api.cjs",
+    "build": "npm run bundle && npm run check"
+  },
+  "dependencies": {
+    "@netlify/database": "2.0.5",
+    "pg": "^8.16.3"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  }
+}
